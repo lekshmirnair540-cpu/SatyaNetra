@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<h1>Prediction history</h1><div class="card"><table>
+<tr><th>Post</th><th>Result</th><th>Confidence</th><th>Time</th></tr>
+{% for p in items %}<tr><td>{{ p.text|truncatechars:80 }}</td><td class="{{ p.label }}">{{ p.label }}</td><td>{% widthratio p.confidence 1 100 %}%</td><td>{{ p.created|date:"d M, H:i" }}</td></tr>
+{% empty %}<tr><td colspan="4">No predictions yet.</td></tr>{% endfor %}</table></div>{% endblock %}

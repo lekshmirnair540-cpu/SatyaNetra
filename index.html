@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block content %}
+<h1>Check a social media post</h1><p>SatyaNetra reads the text and the image together.</p>
+<form id="f" class="card">{% csrf_token %}
+<textarea name="text" rows="3" maxlength="1000" placeholder="Paste the post text (English)" required></textarea>
+<label class="drop" id="drop"><span id="hint">📷 Drop an image here or click to choose</span><br><img id="preview" hidden alt="Preview">
+<input type="file" name="image" id="file" accept="image/*" hidden></label>
+<button id="btn">Analyse post</button></form>
+<div id="out" class="card" hidden aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id), file=$("file"), drop=$("drop"), out=$("out");
+function show(){const f=file.files[0];if(!f)return;$("preview").src=URL.createObjectURL(f);$("preview").hidden=false;$("hint").textContent=f.name}
+file.onchange=show;
+drop.ondragover=e=>{e.preventDefault();drop.classList.add("over")};
+drop.ondragleave=()=>drop.classList.remove("over");
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove("over");file.files=e.dataTransfer.files;show()};
+const meter=(name,v)=>`<div>${name}: ${(v*100).toFixed(1)}%</div><div class="bar"><i style="width:${Math.max(0,v*100)}%"></i></div>`;
+$("f").onsubmit=async e=>{
+  e.preventDefault();$("btn").disabled=true;$("btn").textContent="Analysing…";out.hidden=false;out.textContent="Please wait. The first run takes longer.";
+  try{
+    const r=await fetch("{% url 'predict' %}",{method:"POST",body:new FormData(e.target)}), d=await r.json();
+    if(!r.ok){out.textContent=d.error;return}
+    out.innerHTML=`<h2 class="${d.label}">Likely ${d.label}</h2>`+meter("Model confidence",d.confidence)+meter("Text weight",d.text_weight)+meter("Image weight",d.image_weight)+
+      `<p>Consistency score: ${d.consistency.toFixed(3)}</p><small>This is a model estimate, not a fact check. Verify with trusted sources.</small>`;
+  }catch{out.textContent="Could not reach the server."}
+  finally{$("btn").disabled=false;$("btn").textContent="Analyse post"}
+};
+</script>
+{% endblock %}

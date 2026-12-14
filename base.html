@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SatyaNetra</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(135deg,#0f172a,#1e1b4b);color:#e2e8f0;min-height:100vh}
+nav{display:flex;gap:20px;padding:18px 6%;flex-wrap:wrap}nav b{margin-right:auto;font-size:1.3rem}a{color:#a5b4fc;text-decoration:none}
+main{max-width:760px;margin:auto;padding:20px}h1{font-size:2.2rem;margin:.3em 0}
+.card{background:#ffffff0f;border:1px solid #ffffff22;border-radius:18px;padding:22px;margin:16px 0;overflow-x:auto}
+textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;font:inherit}
+.drop{display:block;border:2px dashed #818cf8;border-radius:14px;padding:24px;text-align:center;cursor:pointer;margin:14px 0}
+.drop.over{background:#6366f133}img{max-width:100%;max-height:280px;border-radius:10px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font-size:1rem;cursor:pointer}button:disabled{opacity:.5}
+.bar{height:10px;background:#ffffff1a;border-radius:9px;margin:4px 0 14px}.bar i{display:block;height:100%;border-radius:9px;background:#818cf8;transition:width .8s}
+.REAL{color:#4ade80}.FAKE{color:#f87171}table{width:100%;border-collapse:collapse}td,th{padding:8px;text-align:left;border-bottom:1px solid #ffffff1a}
+</style></head><body>
+<nav><b>👁 SatyaNetra</b><a href="{% url 'home' %}">Detector</a><a href="{% url 'history' %}">History</a><a href="{% url 'about' %}">About</a></nav>
+<main>{% block content %}{% endblock %}</main>
+</body></html>

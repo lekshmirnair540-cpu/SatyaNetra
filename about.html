@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h1>About the project</h1>
+<div class="card">TinyBERT reads the text and ResNet50 reads the image. A consistency score and reliability scores guide how the two are combined.</div>
+<div class="card"><table><tr><th>Model</th><th>Accuracy</th><th>Macro F1</th></tr>
+{% for name, acc, f1 in rows %}<tr><td>{{ name }}</td><td>{{ acc }}%</td><td>{{ f1 }}%</td></tr>{% endfor %}</table>
+<p><small>One run on a sample of Fakeddit (1,888 test posts).</small></p></div>
+<div class="card">Developed by Lekshmi R Nair (24UBC245), BCA, Marian College Kuttikkanam Autonomous.</div>{% endblock %}
