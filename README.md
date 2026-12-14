@@ -1,4 +1,4 @@
-# SatyaNetra
+
 # SatyaNetra: Multimodal Misinformation Detection
 
 Classifies a social media post as REAL or FAKE using its text and image.
@@ -17,6 +17,6 @@ Classifies a social media post as REAL or FAKE using its text and image.
 ![Comparison](comparison.png)
 
 ## How to run
-Open `SatyaNetra_Phase2.ipynb` in Google Colab with a T4 GPU and run the cells in order.
+Open `SatyaNetra.ipynb` in Google Colab with a T4 GPU and run the cells in order.
 
 **Developed by:** Lekshmi R Nair (24UBC245)
