@@ -13,7 +13,7 @@ class SiteTests(TestCase):
         return SimpleUploadedFile("a.png", b.getvalue(), "image/png")
 
     def test_pages(self):
-        for url in ("/", "/history/", "/about/"):
+        for url in ("/", "/detector/", "/history/", "/about/", "/contact/"):
             self.assertEqual(self.client.get(url).status_code, 200)
 
     def test_missing_input(self):
