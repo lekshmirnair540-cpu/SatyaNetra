@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% block content %}
-<h1>Check a social media post</h1><p>SatyaNetra reads the text and the image together.</p>
+<h1>Detector</h1><p>Add the post text and its image, then click Analyse.</p>
 <form id="f" class="card">{% csrf_token %}
 <textarea name="text" rows="3" maxlength="1000" placeholder="Paste the post text (English)" required></textarea>
 <label class="drop" id="drop"><span id="hint">📷 Drop an image here or click to choose</span><br><img id="preview" hidden alt="Preview">
@@ -19,8 +19,10 @@ $("f").onsubmit=async e=>{
   try{
     const r=await fetch("{% url 'predict' %}",{method:"POST",body:new FormData(e.target)}), d=await r.json();
     if(!r.ok){out.textContent=d.error;return}
-    out.innerHTML=`<h2 class="${d.label}">Likely ${d.label}</h2>`+meter("Model confidence",d.confidence)+meter("Text weight",d.text_weight)+meter("Image weight",d.image_weight)+
+    const c=d.label==="REAL"?"#4ade80":"#f87171", p=(d.confidence*100).toFixed(1);
+    out.innerHTML=`<h2 class="${d.label}" style="text-align:center">Likely ${d.label}</h2><div class="ring" style="--c:${c};--p:${p}%"><span>${p}%</span></div><p style="text-align:center">Model confidence</p>`+meter("Text weight",d.text_weight)+meter("Image weight",d.image_weight)+
       `<p>Consistency score: ${d.consistency.toFixed(3)}</p><small>This is a model estimate, not a fact check. Verify with trusted sources.</small>`;
+    out.scrollIntoView({behavior:"smooth"});
   }catch{out.textContent="Could not reach the server."}
   finally{$("btn").disabled=false;$("btn").textContent="Analyse post"}
 };

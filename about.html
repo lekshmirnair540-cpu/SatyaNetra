@@ -1,6 +1,9 @@
-{% extends "base.html" %}{% block content %}<h1>About the project</h1>
+{% extends "base.html" %}{% block content %}
+<h1>About the project</h1>
 <div class="card">TinyBERT reads the text and ResNet50 reads the image. A consistency score and reliability scores guide how the two are combined.</div>
-<div class="card"><table><tr><th>Model</th><th>Accuracy</th><th>Macro F1</th></tr>
-{% for name, acc, f1 in rows %}<tr><td>{{ name }}</td><td>{{ acc }}%</td><td>{{ f1 }}%</td></tr>{% endfor %}</table>
-<p><small>One run on a sample of Fakeddit (1,888 test posts).</small></p></div>
-<div class="card">Developed by Lekshmi R Nair (24UBC245), BCA, Marian College Kuttikkanam Autonomous.</div>{% endblock %}
+<div class="card"><h3>Test accuracy</h3>{% for name, acc, p, r, f1 in rows %}<div>{{ name }}: <b>{{ acc }}%</b></div><div class="bar"><i style="width:{{ acc }}%"></i></div>{% endfor %}</div>
+<div class="card"><h3>All metrics (%)</h3><table><tr><th>Model</th><th>Acc.</th><th>Precision</th><th>Recall</th><th>F1</th></tr>{% for name, acc, p, r, f1 in rows %}<tr><td>{{ name }}</td><td>{{ acc }}</td><td>{{ p }}</td><td>{{ r }}</td><td>{{ f1 }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Samples used (same for all five models)</h3><table><tr><th>Split</th><th>FAKE</th><th>REAL</th><th>Total</th></tr>{% for s, f, r, t in samples %}<tr><td>{{ s }}</td><td>{{ f }}</td><td>{{ r }}</td><td>{{ t }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Dataset and settings</h3><p>Fakeddit (Reddit posts). 3 epochs, batch size 32, AdamW optimizer, maximum 64 tokens, images 224 × 224.</p></div>
+<div class="card"><h3>Limitations</h3><p>A sample of the data was used, the training file was incomplete, and the results come from a single run.</p></div>
+{% endblock %}

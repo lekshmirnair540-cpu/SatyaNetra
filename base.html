@@ -2,17 +2,79 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SatyaNetra</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(135deg,#0f172a,#1e1b4b);color:#e2e8f0;min-height:100vh}
-nav{display:flex;gap:20px;padding:18px 6%;flex-wrap:wrap}nav b{margin-right:auto;font-size:1.3rem}a{color:#a5b4fc;text-decoration:none}
-main{max-width:760px;margin:auto;padding:20px}h1{font-size:2.2rem;margin:.3em 0}
-.card{background:#ffffff0f;border:1px solid #ffffff22;border-radius:18px;padding:22px;margin:16px 0;overflow-x:auto}
-textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;font:inherit}
-.drop{display:block;border:2px dashed #818cf8;border-radius:14px;padding:24px;text-align:center;cursor:pointer;margin:14px 0}
-.drop.over{background:#6366f133}img{max-width:100%;max-height:280px;border-radius:10px}
-button{width:100%;padding:14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font-size:1rem;cursor:pointer}button:disabled{opacity:.5}
-.bar{height:10px;background:#ffffff1a;border-radius:9px;margin:4px 0 14px}.bar i{display:block;height:100%;border-radius:9px;background:#818cf8;transition:width .8s}
-.REAL{color:#4ade80}.FAKE{color:#f87171}table{width:100%;border-collapse:collapse}td,th{padding:8px;text-align:left;border-bottom:1px solid #ffffff1a}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:radial-gradient(circle at 75% 15%,#3b1d6e,#120a2a 45%,#070312);color:#e2e8f0;min-height:100vh}
+#bg{position:fixed;inset:0;z-index:-1}
+nav{position:sticky;top:0;z-index:2;display:flex;gap:8px;padding:14px 6%;flex-wrap:wrap;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff14}
+nav b{margin-right:auto;font-size:1.3rem}nav a{color:#c7d2fe;text-decoration:none;padding:6px 14px;border-radius:20px}nav a:hover,nav a.on{background:#6366f140}
+main{max-width:1060px;margin:auto;padding:24px}h1{font-size:clamp(2rem,6vw,3.3rem);margin:.4em 0 .2em;background:linear-gradient(90deg,#fff,#f9a8d4,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{text-align:center;padding:30px 0}
+.card{background:#24164ab3;border:1px solid #f472b640;border-radius:22px;padding:24px;margin:18px 0;backdrop-filter:blur(10px);box-shadow:0 20px 50px #0007;transition:transform .25s;overflow-x:auto;animation:up .6s both}
+@keyframes up{from{opacity:0;translate:0 24px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.grid .card{margin:0;text-align:center}
+textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #475569;background:#1a0f38;color:#fff;font:inherit}
+.drop{display:block;border:2px dashed #818cf8;border-radius:16px;padding:28px;text-align:center;cursor:pointer;margin:14px 0}.drop.over,.drop:hover{background:#6366f126}
+img{max-width:100%;max-height:300px;border-radius:12px}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#db2777,#7c3aed);color:#fff;font-size:1.05rem;font-weight:600;cursor:pointer}button:disabled{opacity:.5}
+.ring{width:170px;height:170px;border-radius:50%;margin:12px auto;display:grid;place-items:center;background:conic-gradient(var(--c) var(--p),#ffffff14 0)}
+.ring span{width:136px;height:136px;border-radius:50%;background:#1a0f38;display:grid;place-items:center;font-size:1.8rem;font-weight:700}
+.bar{height:12px;background:#ffffff14;border-radius:9px;margin:5px 0 15px}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#f472b6,#818cf8);animation:grow 1.2s ease-out}
+@keyframes grow{from{width:0}}
+.REAL{color:#4ade80}.FAKE{color:#f87171}table{width:100%;border-collapse:collapse}td,th{padding:10px;text-align:left;border-bottom:1px solid #ffffff1a}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.card:hover{border-color:#f472b6;box-shadow:0 0 35px #db277755}
+.hero{text-align:left;min-height:400px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:520px}
+.cta{padding:13px 28px;border-radius:30px;background:linear-gradient(90deg,#db2777,#7c3aed);color:#fff;text-decoration:none;font-weight:600;box-shadow:0 0 30px #db277788}
+.num{font-size:2rem;font-weight:700;color:#f472b6}
+@media(max-width:900px){#bg{opacity:.5}}
+@media(max-width:600px){nav{justify-content:center;padding:10px;gap:2px}nav b{width:100%;text-align:center;margin:0}nav a{padding:6px 9px;font-size:.9rem}main{padding:14px}.card{padding:16px}.hero{min-height:320px;justify-content:flex-end}td,th{padding:8px 6px;font-size:.85rem}.grid{grid-template-columns:1fr 1fr;gap:10px}.num{font-size:1.5rem}}
+main a:not(.cta){color:#f9a8d4}
 </style></head><body>
-<nav><b>👁 SatyaNetra</b><a href="{% url 'home' %}">Detector</a><a href="{% url 'history' %}">History</a><a href="{% url 'about' %}">About</a></nav>
+<canvas id="bg"></canvas>
+<nav><b>👁 SatyaNetra</b>
+
+<a href="{% url 'dashboard' %}" class="{% if request.path == '/' %}on{% endif %}">Dashboard</a>
+<a href="{% url 'detector' %}" class="{% if request.path == '/detector/' %}on{% endif %}">Detector</a>
+<a href="{% url 'history' %}" class="{% if request.path == '/history/' %}on{% endif %}">History</a>
+<a href="{% url 'about' %}" class="{% if request.path == '/about/' %}on{% endif %}">About</a>
+<a href="{% url 'contact' %}" class="{% if request.path == '/contact/' %}on{% endif %}">Contact</a></nav>
 <main>{% block content %}{% endblock %}</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+if(window.THREE){
+  const T=THREE, r=new T.WebGLRenderer({canvas:document.getElementById("bg"),antialias:true,alpha:true}), scene=new T.Scene(), cam=new T.PerspectiveCamera(55,1,.1,100);
+  r.setPixelRatio(Math.min(devicePixelRatio,2));cam.position.z=10;
+  const light=(c,x,y,z,i)=>{const l=new T.PointLight(c,i);l.position.set(x,y,z);scene.add(l)};
+  light(0xff6ec7,-6,5,6,1.6);light(0x6d5dfc,6,-4,4,1.4);scene.add(new T.AmbientLight(0x332255));
+  const ball=(s,c)=>new T.Mesh(new T.SphereGeometry(s,48,48),new T.MeshStandardMaterial({color:c,metalness:.45,roughness:.3,emissive:c,emissiveIntensity:.15}));
+  const group=new T.Group();scene.add(group);group.visible=location.pathname==="/";
+  const planet=ball(1.35,0xdb2777);group.add(planet);
+  const shell=new T.Mesh(new T.IcosahedronGeometry(1.75,2),new T.MeshBasicMaterial({color:0xf9a8d4,wireframe:true,transparent:true,opacity:.2}));group.add(shell);
+  const orbits=[0,1,2].map(i=>{
+    const tilt=new T.Group();tilt.rotation.set(1.2,i*1.05-1,i*1.05);
+    const R=2.3+i*.45;tilt.add(new T.Mesh(new T.TorusGeometry(R,.015,8,160),new T.MeshBasicMaterial({color:[0xf472b6,0xa78bfa,0x38bdf8][i],transparent:true,opacity:.75})));
+    const moon=ball(.17-i*.02,[0xfbcfe8,0xc4b5fd,0x7dd3fc][i]);tilt.add(moon);group.add(tilt);return{moon,R,speed:.0012-i*.00025};
+  });
+  const N=3500,pos=new Float32Array(N*3),col=new Float32Array(N*3),a1=new T.Color(0xf472b6),a2=new T.Color(0x60a5fa);
+  for(let i=0;i<N;i++){const d=Math.random()*14+1,ang=(i%4)*Math.PI/2+d*.45+Math.random()*.5;
+    pos.set([Math.cos(ang)*d,(Math.random()-.5)*1.4,Math.sin(ang)*d],i*3);const c=a1.clone().lerp(a2,d/15);col.set([c.r,c.g,c.b],i*3);}
+  const g=new T.BufferGeometry();g.setAttribute("position",new T.BufferAttribute(pos,3));g.setAttribute("color",new T.BufferAttribute(col,3));
+  const galaxy=new T.Points(g,new T.PointsMaterial({size:.05,vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));
+  galaxy.position.z=-5;galaxy.rotation.x=.6;scene.add(galaxy);
+  let mx=0,my=0;addEventListener("mousemove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  const size=()=>{r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();const wide=innerWidth>900;group.position.set(wide?3.6:0,wide?.9:2,0);group.scale.setScalar(wide?.9:.7)};
+  addEventListener("resize",size);size();
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (function draw(t=0){
+    planet.rotation.y=t*.0003;shell.rotation.y=-t*.00015;shell.rotation.x=t*.0001;galaxy.rotation.y=t*.00005;
+    orbits.forEach((o,i)=>o.moon.position.set(Math.cos(t*o.speed+i*2)*o.R,Math.sin(t*o.speed+i*2)*o.R,0));
+    group.position.y+=Math.sin(t*.001)*.0015;
+    cam.position.x+=(mx*1.6-cam.position.x)*.04;cam.position.y+=(-my*1.6-cam.position.y)*.04;cam.lookAt(0,0,0);
+    r.render(scene,cam);if(!still)requestAnimationFrame(draw);
+  })();
+}
+document.querySelectorAll(".grid .card").forEach(c=>{
+  c.onmousemove=e=>{const b=c.getBoundingClientRect();c.style.transform=`perspective(600px) rotateY(${((e.clientX-b.left)/b.width-.5)*14}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*14}deg)`};
+  c.onmouseleave=()=>c.style.transform="";
+});
+</script>
 </body></html>

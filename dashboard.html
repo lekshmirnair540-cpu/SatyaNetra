@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="hero"><h1>See the truth behind a post</h1><p>SatyaNetra reads the text and looks at the image together.</p><a class="cta" href="{% url 'detector' %}">Open detector →</a></div>
+<div class="card"><h2>What is SatyaNetra?</h2><p>SatyaNetra is a multimodal misinformation detection system. It studies the text and the image of a social media post and estimates whether the post is likely REAL or FAKE.</p></div>
+<h2>Uses</h2><div class="grid"><div class="card"><h3>🔍 Check posts</h3>Get a quick first estimate before sharing a post.</div><div class="card"><h3>🎓 Learn</h3>See how text and images work together in AI.</div><div class="card"><h3>🧪 Research</h3>Explore reliability-aware adaptive fusion.</div></div><h2>How to use</h2><div class="grid"><div class="card"><h3>1. Write</h3>Paste the post text in English.</div><div class="card"><h3>2. Upload</h3>Add the image of the post.</div><div class="card"><h3>3. Analyse</h3>See the result, confidence and weights.</div></div><div class="card"><b>Note:</b> this is a model estimate, not a fact check. Always verify with trusted sources.</div>
+{% endblock %}
